@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div>
+        <p class="eyebrow">MY WORKSPACE</p>
+        <h1>Task Manager</h1>
+        <p class="subtitle">Plan your day, one task at a time.</p>
+      </div>
+      <div class="date" id="today"></div>
+    </header>
+
+    <section class="summary" aria-label="Task summary">
+      <div class="summary-card">
+        <span class="summary-label">Total tasks</span>
+        <strong id="totalCount">0</strong>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">Completed</span>
+        <strong id="completedCount">0</strong>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">Pending</span>
+        <strong id="pendingCount">0</strong>
+      </div>
+    </section>
+
+    <section class="task-panel">
+      <h2>Add a task</h2>
+      <form id="taskForm" class="task-form">
+        <label class="sr-only" for="taskInput">Task name</label>
+        <input id="taskInput" type="text" placeholder="What needs to be done?" maxlength="90" required>
+        <button type="submit">+ Add task</button>
+      </form>
+      <div class="list-heading">
+        <h2>My tasks</h2>
+        <span id="taskCountLabel">0 tasks</span>
+      </div>
+      <ul id="taskList" class="task-list"></ul>
+      <p id="emptyMessage" class="empty-message">No tasks yet. Add your first task above.</p>
+    </section>
+    <footer>Tasks are saved in this browser using Local Storage.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
