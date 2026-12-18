@@ -58,7 +58,13 @@ function renderTasks() {
       renderTasks();
     });
 
-    item.append(checkbox, title, deleteButton);
+    // item.append(checkbox, title, deleteButton);
+    const priorityBadge = document.createElement("span");
+    priorityBadge.className =
+  ` priority priority-${(task.priority || "Medium").toLowerCase()}`;
+    priorityBadge.textContent = task.priority || "Medium";
+
+    item.append(checkbox, title, priorityBadge, deleteButton);
     taskList.appendChild(item);
   });
 
@@ -71,11 +77,20 @@ taskForm.addEventListener("submit", event => {
 
   if (!title) return;
 
+  // tasks.push({
+  //   id: Date.now(),
+  //   title,
+  //   completed: false
+  // });
+
+  const priority = document.getElementById("taskPriority").value;
+
   tasks.push({
-    id: Date.now(),
-    title,
-    completed: false
-  });
+   id: Date.now(),
+   title,
+   priority,
+   completed: false
+});
 
   saveTasks();
   renderTasks();

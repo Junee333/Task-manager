@@ -34,11 +34,26 @@
 
     <section class="task-panel">
       <h2>Add a task</h2>
-      <form id="taskForm" class="task-form">
+      <!-- <form id="taskForm" class="task-form">
         <label class="sr-only" for="taskInput">Task name</label>
         <input id="taskInput" type="text" placeholder="What needs to be done?" maxlength="90" required>
         <button type="submit">+ Add task</button>
-      </form>
+      </form> -->
+      <form id="taskForm" class="task-form">
+            <label class="sr-only" for="taskInput">Task name</label>
+
+            <input id="taskInput" type="text"
+             placeholder="What needs to be done?"
+             maxlength="90" required>
+
+            <select id="taskPriority">
+            <option value="Low">Low Priority</option>
+            <option value="Medium" selected>Medium Priority</option>
+            <option value="High">High Priority</option>
+            </select>
+
+            <button type="submit">+ Add task</button>
+        </form>
       <div class="list-heading">
         <h2>My tasks</h2>
         <span id="taskCountLabel">0 tasks</span>
